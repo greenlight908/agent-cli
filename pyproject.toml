@@ -35,6 +35,7 @@ line-length = 100
 # wrap_main. The rule was never selected, so that directive was dead: enabling it
 # makes the annotation mean what its author intended, rather than deleting it.
 select = [
+    "C901",
     "A",
     "ANN",
     "B",
@@ -68,3 +69,9 @@ pythonVersion = "3.11"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380"]
+
+# Code Practice Policy C5 (mike.dotfiles ADR 0029): functions already over the boundary
+# carry `# noqa: C901`, a shrink-only list held by RUF100 (a noqa that suppresses nothing
+# fails).
+[tool.ruff.lint.mccabe]
+max-complexity = 10
